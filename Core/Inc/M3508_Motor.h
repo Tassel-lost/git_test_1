@@ -50,6 +50,9 @@ public:
     void SetSpeed(float target_speed, float feedforward_intensity);
     void SetIntensity(float intensity);
     void handle();
+    // void SetFeedforward(float feedforward_speed, float feedforward_intensity);
+    float FeedforwardIntensityCalc(float current_angle);
+    float curr_angle();
 };
 
 #endif //LED_1_M3508_MOTOR_H

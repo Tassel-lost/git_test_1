@@ -400,8 +400,13 @@
               <FilePath>..\Core\Src\callback.cpp</FilePath>
             </File>
             <File>
-              <FileName>main.c</FileName>
+              <FileName>M3508_Motor.cpp</FileName>
               <FileType>8</FileType>
+              <FilePath>..\Core\Src\M3508_Motor.cpp</FilePath>
+            </File>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
               <FilePath>../Core/Src/main.c</FilePath>
             </File>
             <File>
@@ -644,9 +649,9 @@
               <FilePath>../Core/Src/stm32f4xx_hal_msp.c</FilePath>
             </File>
             <File>
-              <FileName>M3508_Motor.cpp</FileName>
+              <FileName>pid.cpp</FileName>
               <FileType>8</FileType>
-              <FilePath>..\Core\Src\M3508_Motor.cpp</FilePath>
+              <FilePath>..\Core\Src\pid.cpp</FilePath>
             </File>
           </Files>
         </Group>

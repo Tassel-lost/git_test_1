@@ -1,6 +1,7 @@
 --cpu=Cortex-M4.fp.sp
 "led_1\startup_stm32f427xx.o"
 "led_1\callback.o"
+"led_1\m3508_motor.o"
 "led_1\main.o"
 "led_1\gpio.o"
 "led_1\can.o"
@@ -9,7 +10,7 @@
 "led_1\usart.o"
 "led_1\stm32f4xx_it.o"
 "led_1\stm32f4xx_hal_msp.o"
-"led_1\m3508_motor.o"
+"led_1\pid.o"
 "led_1\stm32f4xx_hal_can.o"
 "led_1\stm32f4xx_hal_rcc.o"
 "led_1\stm32f4xx_hal_rcc_ex.o"

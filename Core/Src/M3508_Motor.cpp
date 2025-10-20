@@ -3,6 +3,7 @@
 //
 
 #include "../Inc/M3508_Motor.h"
+#include <math.h>
 extern uint8_t tx_data[8];
 void M3508_Motor::canRxMsgCallback(const uint8_t rx_data[8]) {
     int ecd_angle_origin = rx_data[0] << 8 | rx_data[1];
@@ -65,4 +66,25 @@ void M3508_Motor::handle() {
     int16_t current_tmp = (int16_t)(output_intensity_ * 16384.f / 20.f);
     tx_data[2] = current_tmp >> 8;
     tx_data[3] = current_tmp | 0x0F;
+}
+float M3508_Motor::FeedforwardIntensityCalc(float current_angle) {
+    float feedforward_torque = 0.5f * 9.8f * sinf(current_angle) * 55.24f / 1000.0f;
+    float feedforward_curr = 0.0f;
+    if (fabsf(feedforward_torque) <= 1.0f) {
+        feedforward_curr = fabsf(feedforward_torque) * 2.1f + 0.4f;
+    } else if (fabsf(feedforward_torque) <= 2.0f) {
+        feedforward_curr = fabsf(feedforward_torque) * 2.5f;
+    } else {
+        feedforward_curr = fabsf(feedforward_torque) * 3.0f - 1.0f;
+    }
+
+    if (feedforward_torque < 0) {
+        feedforward_curr *= -1;
+    }
+    output_intensity_ = feedforward_curr;
+    return feedforward_curr;
+    // (4,11)(3,8)(2,5)(1,2.5)
+}
+float M3508_Motor::curr_angle() {
+    return angle_;
 }
