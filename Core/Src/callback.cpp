@@ -8,7 +8,9 @@ extern CAN_TxHeaderTypeDef tx_header;
 extern CAN_RxHeaderTypeDef rx_header;
 uint8_t rx_data[8] = { 0 };
 uint8_t tx_data[8] = { 0, 0, 0, 0xC0, 0, 0, 0, 0 };
-M3508_Motor motor(19.2f);
+PID spid(0, 0, 0, 0, 0, 1);
+PID ppid(0, 0, 0, 0, 0, 1);
+M3508_Motor motor(19.2f, spid, ppid, 0, 0);
 
 extern "C" void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef* htim) {
     if (htim == &htim6) {
