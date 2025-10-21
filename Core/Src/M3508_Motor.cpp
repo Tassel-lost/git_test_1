@@ -64,11 +64,11 @@ void M3508_Motor::handle() {
             break;
     }
     int16_t current_tmp = (int16_t)(output_intensity_ * 16384.f / 20.f);
-    tx_data[2] = current_tmp >> 8;
-    tx_data[3] = current_tmp | 0x0F;
+    tx_data[0] = current_tmp >> 8;
+    tx_data[1] = current_tmp | 0x0F;
 }
 float M3508_Motor::FeedforwardIntensityCalc(float current_angle) {
-    float feedforward_torque = 0.5f * 9.8f * sinf(current_angle) * 55.24f / 1000.0f;
+    float feedforward_torque = 0.5f * 9.8f * sinf(current_angle * 3.1415f / 180.f) * 55.24f / 1000.0f;
     float feedforward_curr = 0.0f;
     if (fabsf(feedforward_torque) <= 1.0f) {
         feedforward_curr = fabsf(feedforward_torque) * 2.1f + 0.4f;
@@ -81,8 +81,8 @@ float M3508_Motor::FeedforwardIntensityCalc(float current_angle) {
     if (feedforward_torque < 0) {
         feedforward_curr *= -1;
     }
-    output_intensity_ = feedforward_curr;
-    return feedforward_curr;
+    //output_intensity_ = feedforward_curr;
+    return feedforward_curr * 0.85f;
     // (4,11)(3,8)(2,5)(1,2.5)
 }
 float M3508_Motor::curr_angle() {
