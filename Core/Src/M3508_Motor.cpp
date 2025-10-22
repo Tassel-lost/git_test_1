@@ -28,7 +28,7 @@ void M3508_Motor::canRxMsgCallback(const uint8_t rx_data[8]) {
     // }
     current_ = static_cast<float>(current_origin) * 20.f / 16384.f;
     temp_ = rx_data[6];
-    rotate_speed_ = rx_data[2] << 8 | rx_data[3];
+    rotate_speed_ = (float)((int16_t)(rx_data[2] << 8 | rx_data[3])) / ratio_ * 6.0f;
 }
 void M3508_Motor::SetPosition(float target_position, float feedforward_speed, float feedforward_intensity) {
     target_angle_ = target_position;
@@ -64,8 +64,8 @@ void M3508_Motor::handle() {
             break;
     }
     int16_t current_tmp = (int16_t)(output_intensity_ * 16384.f / 20.f);
-    tx_data[0] = current_tmp >> 8;
-    tx_data[1] = current_tmp | 0x0F;
+    tx_data[6] = current_tmp >> 8;
+    tx_data[7] = current_tmp | 0x0F;
 }
 float M3508_Motor::FeedforwardIntensityCalc(float current_angle) {
     float feedforward_torque = 0.5f * 9.8f * sinf(current_angle * 3.1415f / 180.f) * 55.24f / 1000.0f;
@@ -82,9 +82,13 @@ float M3508_Motor::FeedforwardIntensityCalc(float current_angle) {
         feedforward_curr *= -1;
     }
     //output_intensity_ = feedforward_curr;
-    return feedforward_curr * 0.85f;
+    return feedforward_curr * 0.7f;
     // (4,11)(3,8)(2,5)(1,2.5)
 }
 float M3508_Motor::curr_angle() {
     return angle_;
+}
+void M3508_Motor::reset_i() {
+    spid_.reset();
+    ppid_.reset();
 }

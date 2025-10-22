@@ -50,6 +50,7 @@ public:
     void SetSpeed(float target_speed, float feedforward_intensity);
     void SetIntensity(float intensity);
     void handle();
+    void reset_i();
     // void SetFeedforward(float feedforward_speed, float feedforward_intensity);
     float FeedforwardIntensityCalc(float current_angle);
     float curr_angle();

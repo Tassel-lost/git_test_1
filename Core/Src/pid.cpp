@@ -2,6 +2,7 @@
 // Created by 流苏 on 2025/10/18.
 //
 // 实现有参构造函数
+float dout_without_filter = 0;
 PID::PID(float kp, float ki, float kd, float i_max, float out_max, float d_filter_k):
     kp_(kp),
     ki_(ki),
@@ -34,8 +35,8 @@ float PID::calc(float ref, float fdb) {
     } else if (iout_ < -i_max_) {
         iout_ = -i_max_;
     }
-    float dout_without_filter = (err_ - last_err_) * kd_;
-    dout_ = dout_without_filter * d_filter_k_ + last_dout_ * (1 - d_filter_k_);
+    dout_without_filter = (err_ - last_err_);
+    dout_ = dout_without_filter * d_filter_k_ * kd_ + last_dout_ * (1 - d_filter_k_);
     last_err_ = err_;
     last_dout_ = dout_;
     float out = pout_ + dout_ + iout_;
