@@ -3,7 +3,7 @@
 <title>Static Call Graph - [LED_1\LED_1.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image LED_1\LED_1.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6190004: Last Updated: Wed Oct 22 23:14:11 2025
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6190004: Last Updated: Fri Oct 24 22:04:18 2025
 <BR><P>
 <H3>Maximum Stack Usage =        628 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -629,7 +629,7 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> startup_stm32f427xx.o(RESET)
 </UL>
 <P><STRONG><a name="[1e]"></a>CAN1_RX0_IRQHandler</STRONG> (Thumb, 16 bytes, Stack size 8 bytes, stm32f4xx_it.o(.text.CAN1_RX0_IRQHandler))
-<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = CAN1_RX0_IRQHandler &rArr; HAL_CAN_IRQHandler &rArr; HAL_CAN_RxFifo0MsgPendingCallback &rArr; M3508_Motor::FeedforwardIntensityCalc(float) &rArr; __hardfp_sinf &rArr; __mathlib_rredf2
+<BR><BR>[Stack]<UL><LI>Max Depth = 148<LI>Call Chain = CAN1_RX0_IRQHandler &rArr; HAL_CAN_IRQHandler &rArr; HAL_CAN_RxFifo0MsgPendingCallback &rArr; M3508_Motor::FeedforwardIntensityCalc(float) &rArr; __hardfp_sinf &rArr; __mathlib_rredf2
 </UL>
 <BR>[Calls]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_CAN_IRQHandler
 </UL>
@@ -691,7 +691,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[7f]"></a>HAL_CAN_IRQHandler</STRONG> (Thumb, 1010 bytes, Stack size 48 bytes, stm32f4xx_hal_can.o(.text.HAL_CAN_IRQHandler))
-<BR><BR>[Stack]<UL><LI>Max Depth = 132<LI>Call Chain = HAL_CAN_IRQHandler &rArr; HAL_CAN_RxFifo0MsgPendingCallback &rArr; M3508_Motor::FeedforwardIntensityCalc(float) &rArr; __hardfp_sinf &rArr; __mathlib_rredf2
+<BR><BR>[Stack]<UL><LI>Max Depth = 140<LI>Call Chain = HAL_CAN_IRQHandler &rArr; HAL_CAN_RxFifo0MsgPendingCallback &rArr; M3508_Motor::FeedforwardIntensityCalc(float) &rArr; __hardfp_sinf &rArr; __mathlib_rredf2
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_CAN_ErrorCallback
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_CAN_WakeUpFromRxMsgCallback
@@ -735,8 +735,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_CAN_IRQHandler
 </UL>
 
-<P><STRONG><a name="[89]"></a>HAL_CAN_RxFifo0MsgPendingCallback</STRONG> (Thumb, 148 bytes, Stack size 24 bytes, callback.o(.text.HAL_CAN_RxFifo0MsgPendingCallback))
-<BR><BR>[Stack]<UL><LI>Max Depth = 84<LI>Call Chain = HAL_CAN_RxFifo0MsgPendingCallback &rArr; M3508_Motor::FeedforwardIntensityCalc(float) &rArr; __hardfp_sinf &rArr; __mathlib_rredf2
+<P><STRONG><a name="[89]"></a>HAL_CAN_RxFifo0MsgPendingCallback</STRONG> (Thumb, 160 bytes, Stack size 32 bytes, callback.o(.text.HAL_CAN_RxFifo0MsgPendingCallback))
+<BR><BR>[Stack]<UL><LI>Max Depth = 92<LI>Call Chain = HAL_CAN_RxFifo0MsgPendingCallback &rArr; M3508_Motor::FeedforwardIntensityCalc(float) &rArr; __hardfp_sinf &rArr; __mathlib_rredf2
 </UL>
 <BR>[Calls]<UL><LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;M3508_Motor::SetPosition(float, float, float)
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;M3508_Motor::FeedforwardIntensityCalc(float)
@@ -1429,7 +1429,7 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[65]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_GLOBAL__sub_I_callback.cpp
 </UL>
 
-<P><STRONG><a name="[db]"></a>__cxx_global_var_init.1</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, callback.o(.text.__cxx_global_var_init.1))
+<P><STRONG><a name="[db]"></a>__cxx_global_var_init.1</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, callback.o(.text.__cxx_global_var_init.1))
 <BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = __cxx_global_var_init.1 &rArr; PID::PID(float, float, float, float, float, float) &rArr; PID::reset()
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PID::PID(float, float, float, float, float, float)

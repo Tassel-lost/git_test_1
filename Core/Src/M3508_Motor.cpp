@@ -64,8 +64,8 @@ void M3508_Motor::handle() {
             break;
     }
     int16_t current_tmp = (int16_t)(output_intensity_ * 16384.f / 20.f);
-    tx_data[6] = current_tmp >> 8;
-    tx_data[7] = current_tmp | 0x0F;
+    tx_data[2] = current_tmp >> 8;
+    tx_data[3] = current_tmp | 0x0F;
 }
 float M3508_Motor::FeedforwardIntensityCalc(float current_angle) {
     float feedforward_torque = 0.5f * 9.8f * sinf(current_angle * 3.1415f / 180.f) * 55.24f / 1000.0f;
